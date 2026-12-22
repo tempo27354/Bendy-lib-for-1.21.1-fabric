@@ -1,0 +1,19 @@
+name: build
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: KosmX/bendy-lib
+          ref: 0119b771274527ee2f18f81bcf92e0864370096a
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - run: ./gradlew :fabric:build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bendy-lib-1.21.1
+          path: fabric/build/libs/*.jar
